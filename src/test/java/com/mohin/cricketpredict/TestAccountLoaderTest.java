@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+// Checks the test accounts were made and tester1 can log in (S1)
 @SpringBootTest
 class TestAccountLoaderTest {
 

@@ -7,6 +7,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
+// Makes the test accounts when the app starts (no sign-up page, PDD 2.4 and 6)
 @Component
 public class TestAccountLoader implements CommandLineRunner {
 
@@ -15,6 +16,7 @@ public class TestAccountLoader implements CommandLineRunner {
 
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
+    // runs once after the app starts
     @Override
     public void run(String... args) {
         createUser("tester1", "cricket1");
@@ -28,12 +30,14 @@ public class TestAccountLoader implements CommandLineRunner {
     }
 
     private void createUser(String username, String password) {
+        // already in the database? skip it, or UNIQUE username would fail
         if (userRepository.findByUsername(username) != null) {
             return; // already exists, so skip it
         }
 
         User user = new User();
         user.setUsername(username);
+        // save the hash, not the real password
         user.setPasswordHash(encoder.encode(password));
         userRepository.save(user);
 
