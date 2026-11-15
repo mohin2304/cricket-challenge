@@ -12,6 +12,9 @@ public interface BallRepository extends JpaRepository< Ball, Long> {
     // the last ball whose result was shown (highest seq with status CLOSED)
     Ball findFirstByMatchIdAndStatusOrderBySeqDesc(Long matchId, String status);
 
+    // the next ball to open: the PENDING one with the lowest seq
+    Ball findFirstByMatchIdAndStatusOrderBySeqAsc(Long matchId, String status);
+
 
 
 }
