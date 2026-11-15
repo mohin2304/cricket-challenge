@@ -6,6 +6,9 @@ public class CurrentBallResponse {
 
     private String matchName;
 
+    // the id of the OPEN ball: the page sends it back with a prediction (S3)
+    private Long ballId;
+
     // the ball people are predicting now (no result!)
     private String overBall;
     private String batter;
@@ -22,6 +25,14 @@ public class CurrentBallResponse {
 
     public void setMatchName(String matchName) {
         this.matchName = matchName;
+    }
+
+    public Long getBallId() {
+        return ballId;
+    }
+
+    public void setBallId(Long ballId) {
+        this.ballId = ballId;
     }
 
     public String getOverBall() {

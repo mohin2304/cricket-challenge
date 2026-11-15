@@ -32,6 +32,7 @@ public class MatchService {
         // 2. the OPEN ball: copy only over, batter and bowler (never its runs!)
         Ball open = ballRepository.findByMatchIdAndStatus(MATCH_ID, "OPEN");
         if (open != null) {
+            response.setBallId(open.getId());
             response.setOverBall(open.getOverBall());
             response.setBatter(open.getBatter());
             response.setBowler(open.getBowler());

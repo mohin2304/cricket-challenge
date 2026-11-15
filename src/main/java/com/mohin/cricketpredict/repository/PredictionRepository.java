@@ -1,0 +1,11 @@
+package com.mohin.cricketpredict.repository;
+
+import com.mohin.cricketpredict.model.Prediction;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+// Saves and finds predictions in MySQL
+public interface PredictionRepository extends JpaRepository<Prediction, Long> {
+
+    // this user's prediction for this ball (null if they haven't predicted yet)
+    Prediction findByUserIdAndBallId(Long userId, Long ballId);
+}
