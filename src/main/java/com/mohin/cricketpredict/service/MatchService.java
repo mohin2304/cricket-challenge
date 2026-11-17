@@ -22,6 +22,9 @@ public class MatchService {
     @Autowired
     BallRepository ballRepository;
 
+    @Autowired
+    ScoringService scoringService;
+
     public CurrentBallResponse getCurrentBall() {
         CurrentBallResponse response = new CurrentBallResponse();
 
@@ -59,7 +62,7 @@ public class MatchService {
         if (open != null) {
             open.setStatus("CLOSED");
             ballRepository.save(open);
-            // Task 11: score the predictions for this ball here
+            scoringService.scoreBall(open);   // score every prediction for the ball that just closed (S4)
         }
 
         // 2. find the next ball to play: the lowest seq that hasn't been shown yet
