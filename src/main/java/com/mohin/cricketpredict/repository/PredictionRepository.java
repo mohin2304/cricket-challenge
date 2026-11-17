@@ -13,4 +13,7 @@ public interface PredictionRepository extends JpaRepository<Prediction, Long> {
 
     // every prediction for this ball (to score them all when it closes)
     List<Prediction> findByBallId(Long ballId);
+
+    // all of one user's predictions (to add up their points)
+    List<Prediction> findByUserId(Long userId);
 }
