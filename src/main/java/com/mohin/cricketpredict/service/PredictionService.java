@@ -4,6 +4,7 @@ import com.mohin.cricketpredict.model.Ball;
 import com.mohin.cricketpredict.model.Prediction;
 import com.mohin.cricketpredict.repository.BallRepository;
 import com.mohin.cricketpredict.repository.PredictionRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,8 @@ public class PredictionService {
 
     @Autowired
     PredictionRepository predictionRepository;
+
+    @Transactional
 
     // gives back null if the prediction was saved, or the reason it was rejected
     public String predict(Long userId, Long ballId, String choice) {
@@ -30,7 +33,7 @@ public class PredictionService {
         if (ballId == null) {
             return "Which ball? ballId is missing";
         }
-        Ball ball = ballRepository.findById(ballId).orElse(null);
+        Ball ball = ballRepository.findLockedById(ballId);
         if (ball == null || !ball.getStatus().equals("OPEN")) {
             return "Too late: predictions for this ball are closed";
         }

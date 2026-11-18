@@ -55,10 +55,9 @@ public class MatchService {
     // "Next ball": close the open ball and open the next one, all in ONE transaction (PDD 4.3, S2)
     @Transactional
     public String nextBall() {
-        Match match = matchRepository.findById(MATCH_ID).orElse(null);
 
-        // 1. close the ball people were predicting on: its result is now shown
-        Ball open = ballRepository.findByMatchIdAndStatus(MATCH_ID, "OPEN");
+        Ball open = ballRepository.findLockedByMatchIdAndStatus(MATCH_ID, "OPEN");
+        Match match = matchRepository.findById(MATCH_ID).orElse(null);
         if (open != null) {
             open.setStatus("CLOSED");
             ballRepository.save(open);
