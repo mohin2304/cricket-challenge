@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "Cricket Predict API (S1-S5)",
+    "description": "System tests for the Cricket Predict backend (PDD 2.3, 4.4). Run in order with the Collection Runner on a fresh match (all balls PENDING). Each request has automatic checks in its Scripts > Post-response tab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "ballId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 S1 - Predict without login -> 401",
+      "protocolProfileBehavior": { "disableCookies": true },
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"ballId\": 1, \"choice\": \"DOT\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/predictions", "host": [ "{{baseUrl}}" ], "path": [ "api", "predictions" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S1: you must be logged in to predict",
+        "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));",
+        "pm.test(\"Asks to log in\", () => pm.expect(pm.response.text()).to.include(\"Please log in\"));"
+      ] } } ]
+    },
+    {
+      "name": "02 S1 - Login with wrong password -> 401",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"username\": \"tester1\", \"password\": \"wrong\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/login", "host": [ "{{baseUrl}}" ], "path": [ "api", "login" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S1: a wrong password is rejected",
+        "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));",
+        "pm.test(\"Same message for wrong user or password\", () => pm.expect(pm.response.text()).to.include(\"Wrong username or password\"));"
+      ] } } ]
+    },
+    {
+      "name": "03 S1 - Login tester1 -> 200",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"username\": \"tester1\", \"password\": \"cricket1\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/login", "host": [ "{{baseUrl}}" ], "path": [ "api", "login" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S1: a test account logs in",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+        "pm.test(\"Login successful\", () => pm.expect(pm.response.text()).to.include(\"Login successful\"));"
+      ] } } ]
+    },
+    {
+      "name": "04 S2 - Next ball opens a ball -> 200",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/match/next-ball", "host": [ "{{baseUrl}}" ], "path": [ "api", "match", "next-ball" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S2: release the next ball",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+        "pm.test(\"A ball is open\", () => pm.expect(pm.response.text()).to.include(\"is open\"));"
+      ] } } ]
+    },
+    {
+      "name": "05 S2 - Current ball (no result shown) -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/match/current", "host": [ "{{baseUrl}}" ], "path": [ "api", "match", "current" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S2: the page can see which ball is open",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+        "const json = pm.response.json();",
+        "pm.test(\"Has the open ball's id\", () => pm.expect(json.ballId).to.be.a(\"number\"));",
+        "// fair play (PDD 6): the open ball's result is never sent",
+        "pm.test(\"Open ball's runs are hidden\", () => pm.expect(json).to.not.have.property(\"runs\"));",
+        "// remember the ball id for the next requests",
+        "pm.collectionVariables.set(\"ballId\", json.ballId);"
+      ] } } ]
+    },
+    {
+      "name": "06 S3 - Predict in time -> 200",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"ballId\": {{ballId}}, \"choice\": \"DOT\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/predictions", "host": [ "{{baseUrl}}" ], "path": [ "api", "predictions" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S3: a prediction made in time is saved",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+        "pm.test(\"Prediction saved\", () => pm.expect(pm.response.text()).to.include(\"Prediction saved\"));"
+      ] } } ]
+    },
+    {
+      "name": "07 S3 - Predict with a wrong choice -> 400",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"ballId\": {{ballId}}, \"choice\": \"SIX\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/predictions", "host": [ "{{baseUrl}}" ], "path": [ "api", "predictions" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// only DOT, RUNS, BOUNDARY or WICKET are allowed (PDD 4.2)",
+        "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+        "pm.test(\"Explains the 4 choices\", () => pm.expect(pm.response.text()).to.include(\"DOT, RUNS, BOUNDARY or WICKET\"));"
+      ] } } ]
+    },
+    {
+      "name": "08 S2/S4 - Next ball closes and scores the ball -> 200",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/match/next-ball", "host": [ "{{baseUrl}}" ], "path": [ "api", "match", "next-ball" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S2 + S4: the old ball closes and is scored, the next one opens",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+      ] } } ]
+    },
+    {
+      "name": "09 S3 - Predict late on the closed ball -> 400",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"ballId\": {{ballId}}, \"choice\": \"WICKET\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/predictions", "host": [ "{{baseUrl}}" ], "path": [ "api", "predictions" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S3: a late prediction is rejected",
+        "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+        "pm.test(\"Too late\", () => pm.expect(pm.response.text()).to.include(\"Too late\"));"
+      ] } } ]
+    },
+    {
+      "name": "10 S5 - Leaderboard -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/leaderboard", "host": [ "{{baseUrl}}" ], "path": [ "api", "leaderboard" ] }
+      },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "// S5: everyone is ranked by points, biggest first",
+        "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+        "const board = pm.response.json();",
+        "pm.test(\"All 8 testers are listed\", () => pm.expect(board.length).to.be.at.least(8));",
+        "pm.test(\"First place has rank 1\", () => pm.expect(board[0].rank).to.eql(1));",
+        "pm.test(\"Sorted by points, biggest first\", () => {",
+        "    for (let i = 1; i < board.length; i++) {",
+        "        pm.expect(board[i - 1].points).to.be.at.least(board[i].points);",
+        "    }",
+        "});",
+        "pm.test(\"tester1 is on the board\", () => pm.expect(board.map(e => e.username)).to.include(\"tester1\"));"
+      ] } } ]
+    }
+  ]
+}
