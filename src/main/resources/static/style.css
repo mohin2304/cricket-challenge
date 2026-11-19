@@ -7,14 +7,13 @@ body {
     background: repeating-linear-gradient(90deg, #2e7d32 0 60px, #388e3c 60px 120px);
 }
 
-/* On the login screen: a cricket photo (cricket-bg.jpg) with a dark layer on top so the text stays readable.
+/* On the login screen: my cricket photo (cricket-bg.jpg) with a light shade on top so the text stays readable.
    If the photo is missing, the green stripes underneath still show. */
 body.login-mode {
     background:
-        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.6)),
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5)),
         url("cricket-bg.jpg") 35% center / cover no-repeat,   /* 35%: keeps the batter in view on a phone */
         repeating-linear-gradient(90deg, #2e7d32 0 60px, #388e3c 60px 120px);
-    background-attachment: fixed;
 }
 
 /* phone-width column in the middle (testers use their phones) */
@@ -25,8 +24,9 @@ body.login-mode .app { min-height: 100vh; box-sizing: border-box;
                        display: flex; flex-direction: column; justify-content: space-between; }
 
 h1 { text-align: center; color: white; margin: 24px 0 4px; font-size: 32px;
-     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
-.tagline { text-align: center; color: #e8f5e9; margin: 0 0 24px; font-size: 16px; }
+     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.tagline { text-align: center; color: #e8f5e9; margin: 0 0 24px; font-size: 16px;
+           text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
 
 /* white "scorecard" cards */
 section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px;
