@@ -6,8 +6,13 @@
     <title>Cricket Predict</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>🏏 Cricket Predict</h1>
+<!-- login-mode = the cricket photo background; it is removed after login -->
+<body class="login-mode">
+<main class="app">
+    <header>
+        <h1>🏏 Cricket Predict</h1>
+        <p class="tagline">Predict every ball. Climb the leaderboard.</p>
+    </header>
 
     <!-- LOGIN SCREEN (Task 17, S1) -->
     <section id="login-screen">
@@ -22,7 +27,8 @@
     <section id="match-screen" class="hidden">
         <p>Welcome, <strong id="who"></strong>!</p>
     </section>
+</main>
 
-    <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

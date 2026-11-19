@@ -18,6 +18,7 @@ async function login() {
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("match-screen").classList.remove("hidden");
         document.getElementById("who").textContent = username;
+        document.body.classList.remove("login-mode");   // swap the photo for the green outfield
     } else {
         const message = document.getElementById("login-message");
         message.textContent = await response.text();
