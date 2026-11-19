@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cricket Predict</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🏏 Cricket Predict</h1>
+
+    <!-- LOGIN SCREEN (Task 17, S1) -->
+    <section id="login-screen">
+        <h2>Log in</h2>
+        <input id="username" placeholder="Username (e.g. tester1)">
+        <input id="password" type="password" placeholder="Password">
+        <button onclick="login()">Log in</button>
+        <p id="login-message"></p>
+    </section>
+
+    <!-- MATCH SCREEN (Tasks 18-19): hidden until you log in -->
+    <section id="match-screen" class="hidden">
+        <p>Welcome, <strong id="who"></strong>!</p>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

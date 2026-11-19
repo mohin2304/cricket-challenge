@@ -1,0 +1,12 @@
+/* simple, big and readable on a phone: testers use their phones during a match */
+body { font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 16px;
+       background: #f4f7f4; color: #1d2b1d; }
+h1 { text-align: center; color: #1b5e20; }
+section { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px;
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+input { display: block; width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px;
+        font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+button { width: 100%; padding: 14px; font-size: 18px; border: none; border-radius: 8px;
+         background: #2e7d32; color: white; cursor: pointer; }
+.hidden { display: none; }
+.error { color: #c62828; }
