@@ -1,19 +1,25 @@
-/* The whole app looks like a cricket outfield: green grass with mowing stripes */
+/* ===== Colours: blue like a cricket app ===== */
+/* dark blue #0b2e5c, blue #1565c0, light blue #e3f0fd */
+
+/* The match screen: a floodlit stadium (background.avif) with a blue shade on top */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     min-height: 100vh;
-    color: #1d2b1d;
-    background: repeating-linear-gradient(90deg, #2e7d32 0 60px, #388e3c 60px 120px);
+    color: #102a43;
+    background:
+        linear-gradient(rgba(11, 46, 92, 0.45), rgba(11, 46, 92, 0.75)),   /* blue shade, darker at the bottom */
+        url("background.avif") center / cover no-repeat,                   /* the stadium picture */
+        #0b2e5c;                                                             /* dark blue if the picture is missing */
+    background-attachment: fixed;
 }
 
-/* On the login screen: my cricket photo (cricket-bg.jpg) with a light shade on top so the text stays readable.
-   If the photo is missing, the green stripes underneath still show. */
+/* On the login screen: my cricket photo with a blue shade on top so the text stays readable */
 body.login-mode {
     background:
-        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5)),
+        linear-gradient(rgba(11, 46, 92, 0.55), rgba(11, 46, 92, 0) 35%, rgba(11, 46, 92, 0) 55%, rgba(11, 46, 92, 0.7)),
         url("cricket-bg.jpg") 35% center / cover no-repeat,   /* 35%: keeps the batter in view on a phone */
-        repeating-linear-gradient(90deg, #2e7d32 0 60px, #388e3c 60px 120px);
+        #0b2e5c;
 }
 
 /* phone-width column in the middle (testers use their phones) */
@@ -25,21 +31,45 @@ body.login-mode .app { min-height: 100vh; box-sizing: border-box;
 
 h1 { text-align: center; color: white; margin: 24px 0 4px; font-size: 32px;
      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
-.tagline { text-align: center; color: #e8f5e9; margin: 0 0 24px; font-size: 16px;
+.tagline { text-align: center; color: #e3f0fd; margin: 0 0 24px; font-size: 16px;
            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
 
 /* white "scorecard" cards */
 section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
-h2 { margin-top: 0; color: #1b5e20; }
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+h2 { margin-top: 0; color: #0b2e5c; }
 
 input { display: block; width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px;
-        font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+        font-size: 16px; border: 1px solid #c5d3e3; border-radius: 8px; }
 
-/* buttons look like the green of the pitch */
+/* buttons are blue */
 button { width: 100%; padding: 14px; font-size: 18px; font-weight: bold; border: none; border-radius: 8px;
-         background: #1b5e20; color: white; cursor: pointer; }
-button:hover { background: #2e7d32; }
+         background: #1565c0; color: white; cursor: pointer; }
+button:hover { background: #1976d2; }
 
 .hidden { display: none; }
 .error { color: #c62828; }
+
+/* ===== Task 18: match screen ===== */
+.hello { margin: 0; color: #52606d; }
+.match-name { margin: 4px 0 14px; font-weight: bold; color: #0b2e5c; }
+.label { margin: 0 0 4px; font-size: 12px; color: #52606d; text-transform: uppercase; letter-spacing: 1px; }
+
+/* the open ball: a dark blue "scoreboard" */
+.ball-card { background: #0b2e5c; color: white; border-radius: 12px; padding: 16px;
+             text-align: center; margin-bottom: 14px; }
+.ball-card .label { color: #9fc3ec; }
+.over { margin: 0; font-size: 30px; font-weight: bold; }
+.players { margin: 4px 0 0; color: #e3f0fd; }
+
+/* the 4 choice buttons in a 2 x 2 grid */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices button { background: #e3f0fd; color: #0b2e5c; border: 2px solid #9fc3ec; }
+.choices button:hover { background: #cfe3fa; }
+.choices button small { display: block; font-size: 12px; font-weight: normal; color: #1565c0; }
+.choices button.picked, .choices button.picked:hover { background: #1565c0; color: white; border-color: #1565c0; }
+.choices button.picked small { color: #e3f0fd; }
+
+.last-card { background: #f2f6fb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+#last-ball { margin: 0; font-size: 18px; font-weight: bold; }
+.success { color: #2e7d32; }
