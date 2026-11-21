@@ -6,9 +6,14 @@
     <title>Cricket Predict</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<!-- login-mode = the cricket photo background; it is removed after login -->
+<!-- login-mode = my photo background; it is removed after login -->
 <body class="login-mode">
+
+<!-- the blue bar at the top (hidden on the login screen) -->
+<div class="topbar">🏏 CRICKET PREDICT</div>
+
 <main class="app">
+    <!-- the big title: only on the login screen -->
     <header>
         <h1>🏏 Cricket Predict</h1>
         <p class="tagline">Predict every ball. Climb the leaderboard.</p>
@@ -23,51 +28,85 @@
         <p id="login-message"></p>
     </section>
 
-    <!-- MATCH SCREEN (Task 18): hidden until you log in -->
+    <!-- MATCH SCREEN: cards floating on the stadium -->
     <section id="match-screen" class="hidden">
-        <p class="hello">Hi <strong id="who"></strong> 👋</p>
-        <p id="match-name" class="match-name"></p>
 
-        <!-- the ball people are predicting now (no result shown!) -->
+        <!-- the LIVE card, always at the top: live score + the ball people are predicting now -->
         <div class="ball-card">
-            <p class="label">Now predicting</p>
-            <p id="over" class="over">Waiting for the first ball…</p>
-            <p id="players" class="players"></p>
+            <div class="live-row">
+                <span class="live-tag">LIVE</span>
+                <span id="innings" class="innings">1st innings</span>
+            </div>
+
+            <!-- the live score, like a TV scoreboard -->
+            <div class="score-row">
+                <div id="badge1" class="badge">UPT</div>
+                <div id="side1" class="side">
+                    <span id="score1" class="score">0/0</span>
+                    <span id="overs1" class="overs">(0.0)</span>
+                </div>
+                <div id="side2" class="side side-right">
+                    <span id="score2" class="score">0/0</span>
+                    <span id="overs2" class="overs">(0.0)</span>
+                </div>
+                <div id="badge2" class="badge">DOC</div>
+            </div>
+            <p id="match-name" class="match-name"></p>
+
+            <!-- the open ball (the server never sends its result!) -->
+            <div class="now">
+                <p class="label">Now predicting</p>
+                <p id="over" class="over">Waiting for the first ball…</p>
+                <p id="players" class="players"></p>
+            </div>
         </div>
 
-        <!-- the 4 choices and their points (PDD 4.2) -->
-        <div class="choices">
-            <button data-choice="DOT" onclick="predict('DOT')">Dot <small>1 pt</small></button>
-            <button data-choice="RUNS" onclick="predict('RUNS')">Runs <small>1 pt</small></button>
-            <button data-choice="BOUNDARY" onclick="predict('BOUNDARY')">Boundary <small>3 pts</small></button>
-            <button data-choice="WICKET" onclick="predict('WICKET')">Wicket <small>5 pts</small></button>
-        </div>
-        <p id="predict-message"></p>
+        <!-- PREDICT tab -->
+        <div id="predict-view">
+            <div class="card">
+                <p class="label">Your prediction · Hi <strong id="who"></strong> 👋</p>
+                <div class="choices">
+                    <button data-choice="DOT" onclick="predict('DOT')">Dot <small>1 pt</small></button>
+                    <button data-choice="RUNS" onclick="predict('RUNS')">Runs <small>1 pt</small></button>
+                    <button data-choice="BOUNDARY" onclick="predict('BOUNDARY')">Boundary <small>3 pts</small></button>
+                    <button data-choice="WICKET" onclick="predict('WICKET')">Wicket <small>5 pts</small></button>
+                </div>
+                <p id="predict-message"></p>
+            </div>
 
-        <!-- the result of the last ball -->
-        <div class="last-card">
-            <p class="label">Last ball</p>
-            <p id="last-ball">No ball played yet</p>
+            <div class="card">
+                <p class="label">Last ball</p>
+                <p id="last-ball">No ball played yet</p>
+                <p id="my-rank" class="my-rank"></p>
+            </div>
         </div>
 
-        <!-- Task 19 (S5): the leaderboard, everyone ranked by points, my row highlighted -->
-        <div class="board-card">
-            <p class="label">Leaderboard · you have <strong id="my-points">0</strong> pts</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Player</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody id="board">
-                    <!-- the <tr><td> rows are added here by loadLeaderboard() in app.js -->
-                </tbody>
-            </table>
+        <!-- LEADERBOARD tab (S5): JavaScript fills the tbody -->
+        <div id="board-view" class="hidden">
+            <div class="card">
+                <p class="label">Leaderboard · you have <strong id="my-points">0</strong> pts</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="board">
+                        <!-- the <tr><td> rows are added here by loadLeaderboard() in app.js -->
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 </main>
+
+<!-- the bottom menu, like a real app (shown after login) -->
+<nav id="bottom-nav" class="bottom-nav hidden">
+    <button id="tab-predict" class="active" onclick="showTab('predict')">🏏<span>Predict</span></button>
+    <button id="tab-board" onclick="showTab('board')">🏆<span>Leaderboard</span></button>
+</nav>
 
 <script src="app.js"></script>
 </body>

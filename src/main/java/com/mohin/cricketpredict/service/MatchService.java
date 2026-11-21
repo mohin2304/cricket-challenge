@@ -48,7 +48,38 @@ public class MatchService {
             response.setLastRuns(last.getRuns());
             response.setLastWicket(last.getWicket());
         }
+        // 4. the live score: add up the balls already shown, innings by innings (like the leaderboard adds up points)
+        int runs1 = 0, wickets1 = 0, runs2 = 0, wickets2 = 0;
+        String overs1 = "0.0", overs2 = "0.0";
+        for (Ball ball : ballRepository.findByMatchIdAndStatusOrderBySeqAsc(MATCH_ID, "CLOSED")) {
+            if (ball.getInnings() == 1) {
+                runs1 = runs1 + ball.getRuns();
+                if (ball.getWicket()) { wickets1 = wickets1 + 1; }
+                overs1 = ball.getOverBall();
+            } else {
+                runs2 = runs2 + ball.getRuns();
+                if (ball.getWicket()) { wickets2 = wickets2 + 1; }
+                overs2 = ball.getOverBall();
+            }
+        }
 
+        // the team names come from the match name: "Upton Park CC vs Dockland CC"
+        String[] teams = match.getName().split(" vs ");
+        response.setTeam1(teams[0]);
+        response.setTeam2(teams[1]);
+        response.setTeam1Score(runs1 + "/" + wickets1);
+        response.setTeam1Overs(overs1);
+        response.setTeam2Score(runs2 + "/" + wickets2);
+        response.setTeam2Overs(overs2);
+
+        // which innings is on now: the open ball's innings (or the last ball's, between balls)
+        if (open != null) {
+            response.setInnings(open.getInnings());
+        } else if (last != null) {
+            response.setInnings(last.getInnings());
+        } else {
+            response.setInnings(1);
+        }
         return response;
     }
 

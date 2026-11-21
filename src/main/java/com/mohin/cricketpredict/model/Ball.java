@@ -18,13 +18,13 @@ public class Ball {
 
     // which match this ball belongs to
     @Column(name = "match_id")
-    private Long matchId;                        // FIX 1: Long, not String
+    private Long matchId;
 
     // the ball's order in the match: 1, 2, 3...
     private int seq;
 
     // over and ball, like "3.4"
-    @Column(name = "over_ball")                  // FIX 2: with the underscore
+    @Column(name = "over_ball")
     private String overBall;
 
     private String batter;
@@ -32,6 +32,17 @@ public class Ball {
     private String bowler;
 
     private int runs;
+
+    public int getInnings() {
+        return innings;
+    }
+
+    public void setInnings(int innings) {
+        this.innings = innings;
+    }
+
+    // 1 = first innings, 2 = second innings (for the live score)
+    private int innings;
 
     // true if a wicket fell on this ball
     @Column(name = "is_wicket")

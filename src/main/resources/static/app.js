@@ -2,7 +2,7 @@
 
 let currentBallId = null;   // the ball people are predicting now
 let myChoice = null;        // what I picked for that ball
-let myName = null;          // NEW: who is logged in, to highlight my row on the leaderboard
+let myName = null;          // who is logged in, to highlight my row on the leaderboard
 
 // Task 17: log in (S1)
 async function login() {
@@ -16,9 +16,10 @@ async function login() {
     });
 
     if (response.ok) {
-        myName = username;                               // NEW: remember who I am
+        myName = username;
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("match-screen").classList.remove("hidden");
+        document.getElementById("bottom-nav").classList.remove("hidden");   // show the bottom menu
         document.getElementById("who").textContent = username;
         document.body.classList.remove("login-mode");   // swap my photo for the stadium
         startMatch();
@@ -29,24 +30,57 @@ async function login() {
     }
 }
 
-// Task 18 + 19: ask the server now, and then every 2 seconds (PDD 4.3)
+// ask the server now, and then every 2 seconds (PDD 4.3)
 function startMatch() {
     refresh();
     setInterval(refresh, 2000);
 }
 
-// NEW: one refresh = the current ball AND the leaderboard
+// one refresh = the current ball (with the live score) AND the leaderboard
 function refresh() {
     loadCurrentBall();
     loadLeaderboard();
 }
 
-// Task 18: show the open ball and the last result
+// the bottom menu: show the Predict tab or the Leaderboard tab
+function showTab(tab) {
+    if (tab === "predict") {
+        document.getElementById("predict-view").classList.remove("hidden");
+        document.getElementById("board-view").classList.add("hidden");
+        document.getElementById("tab-predict").classList.add("active");
+        document.getElementById("tab-board").classList.remove("active");
+    } else {
+        document.getElementById("predict-view").classList.add("hidden");
+        document.getElementById("board-view").classList.remove("hidden");
+        document.getElementById("tab-predict").classList.remove("active");
+        document.getElementById("tab-board").classList.add("active");
+    }
+}
+
+// show the live score, the open ball and the last result
 async function loadCurrentBall() {
     const response = await fetch("/api/match/current");
     const data = await response.json();
 
+    // the live score: badges (first 3 letters), runs/wickets and overs for each team
+    document.getElementById("badge1").textContent = data.team1.substring(0, 3).toUpperCase();
+    document.getElementById("badge2").textContent = data.team2.substring(0, 3).toUpperCase();
+    document.getElementById("score1").textContent = data.team1Score;
+    document.getElementById("overs1").textContent = "(" + data.team1Overs + ")";
+    document.getElementById("score2").textContent = data.team2Score;
+    document.getElementById("overs2").textContent = "(" + data.team2Overs + ")";
     document.getElementById("match-name").textContent = data.matchName;
+
+    // which team is batting: say the innings, and make that team's score stand out
+    if (data.innings === 1) {
+        document.getElementById("innings").textContent = "1st innings";
+        document.getElementById("side1").classList.add("batting");
+        document.getElementById("side2").classList.remove("batting");
+    } else {
+        document.getElementById("innings").textContent = "2nd innings";
+        document.getElementById("side1").classList.remove("batting");
+        document.getElementById("side2").classList.add("batting");
+    }
 
     // the open ball: over, bowler and batter (the server never sends its result)
     if (data.ballId != null) {
@@ -71,7 +105,7 @@ async function loadCurrentBall() {
     }
 }
 
-// NEW Task 19: show the leaderboard (S5), my row highlighted
+// show the leaderboard (S5), my row highlighted, and my rank on the Predict tab
 async function loadLeaderboard() {
     // 1. FETCH: the server sends the ranked list, e.g. [{rank: 1, username: "tester3", points: 6}, ...]
     const response = await fetch("/api/leaderboard");
@@ -82,8 +116,10 @@ async function loadLeaderboard() {
     for (const entry of board) {
         let rowClass = "";
         if (entry.username === myName) {
-            rowClass = "me";                                                  // my row: highlighted by CSS
-            document.getElementById("my-points").textContent = entry.points;  // and my points at the top
+            rowClass = "me";
+            document.getElementById("my-points").textContent = entry.points;
+            document.getElementById("my-rank").textContent =
+                "You: rank " + entry.rank + " of " + board.length + " · " + entry.points + " pts";
         }
         rows = rows + "<tr class='" + rowClass + "'>"
                     + "<td>" + entry.rank + "</td>"
@@ -92,7 +128,7 @@ async function loadLeaderboard() {
                     + "</tr>";
     }
 
-    // 3. SHOW: put all the rows into the empty table
+    // 3. SHOW: put all the rows into the table body
     document.getElementById("board").innerHTML = rows;
 }
 
@@ -110,7 +146,7 @@ function describe(runs, wicket) {
     return runs + (runs === 1 ? " run" : " runs");
 }
 
-// Task 18: send my prediction for the open ball (S3)
+// send my prediction for the open ball (S3)
 async function predict(choice) {
     const message = document.getElementById("predict-message");
 

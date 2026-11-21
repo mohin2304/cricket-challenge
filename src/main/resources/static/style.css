@@ -1,20 +1,20 @@
 /* ===== Colours: blue like a cricket app ===== */
-/* dark blue #0b2e5c, blue #1565c0, light blue #e3f0fd */
+/* dark blue #0b2e5c, blue #1565c0, light blue #e3f0fd, live red #d32f2f */
 
-/* The match screen: a floodlit stadium (background.avif) with a blue shade on top */
+/* every page: the floodlit stadium with a blue shade */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     min-height: 100vh;
     color: #102a43;
     background:
-        linear-gradient(rgba(11, 46, 92, 0.45), rgba(11, 46, 92, 0.75)),   /* blue shade, darker at the bottom */
-        url("background.avif") center / cover no-repeat,                   /* the stadium picture */
-        #0b2e5c;                                                             /* dark blue if the picture is missing */
+        linear-gradient(rgba(11, 46, 92, 0.45), rgba(11, 46, 92, 0.75)),   /* blue shade */
+        url("background.avif") center / cover no-repeat,                   /* the stadium */
+        #0b2e5c;                                                             /* if the picture is missing */
     background-attachment: fixed;
 }
 
-/* On the login screen: my cricket photo with a blue shade on top so the text stays readable */
+/* login screen: my own photo instead of the stadium */
 body.login-mode {
     background:
         linear-gradient(rgba(11, 46, 92, 0.55), rgba(11, 46, 92, 0) 35%, rgba(11, 46, 92, 0) 55%, rgba(11, 46, 92, 0.7)),
@@ -22,21 +22,29 @@ body.login-mode {
         #0b2e5c;
 }
 
-/* phone-width column in the middle (testers use their phones) */
-.app { max-width: 480px; margin: 0 auto; padding: 16px; }
+/* the blue bar at the top, not on the login screen */
+.topbar { background: rgba(21, 101, 192, 0.95); color: white; text-align: center; padding: 14px;
+          font-size: 18px; font-weight: bold; letter-spacing: 2px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+body.login-mode .topbar { display: none; }
+
+/* phone-width column in the middle; room at the bottom for the menu */
+.app { max-width: 480px; margin: 0 auto; padding: 16px 16px 90px; }
 
 /* login screen: title at the top, login card at the bottom, so the batter shows in the middle */
-body.login-mode .app { min-height: 100vh; box-sizing: border-box;
+body.login-mode .app { min-height: 100vh; box-sizing: border-box; padding-bottom: 16px;
                        display: flex; flex-direction: column; justify-content: space-between; }
 
-h1 { text-align: center; color: white; margin: 24px 0 4px; font-size: 32px;
-     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
-.tagline { text-align: center; color: #e3f0fd; margin: 0 0 24px; font-size: 16px;
-           text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+/* the big title: on the login screen and the control page (after login the top bar replaces it) */
+h1 { text-align: center; color: white; margin: 24px 0 4px; font-size: 32px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.tagline { text-align: center; color: #e3f0fd; margin: 0 0 24px; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+body:not(.login-mode) .topbar ~ .app header { display: none; }
 
-/* white "scorecard" cards */
-section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px;
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+/* sections are see-through, so the stadium shows between the cards */
+section { background: transparent; }
+
+/* white floating cards */
+.card, #login-screen, .last-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 14px;
+                                   box-shadow: 0 2px 10px rgba(11, 46, 92, 0.25); }
 h2 { margin-top: 0; color: #0b2e5c; }
 
 input { display: block; width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px;
@@ -49,17 +57,33 @@ button:hover { background: #1976d2; }
 
 .hidden { display: none; }
 .error { color: #c62828; }
+.success { color: #2e7d32; }
+.label { margin: 0 0 6px; font-size: 12px; color: #52606d; text-transform: uppercase; letter-spacing: 1px; }
 
-/* ===== Task 18: match screen ===== */
-.hello { margin: 0; color: #52606d; }
-.match-name { margin: 4px 0 14px; font-weight: bold; color: #0b2e5c; }
-.label { margin: 0 0 4px; font-size: 12px; color: #52606d; text-transform: uppercase; letter-spacing: 1px; }
+/* ===== the LIVE card: score + the ball being predicted ===== */
+.ball-card { background: rgba(11, 46, 92, 0.9); color: white; border-radius: 16px; padding: 14px 16px;
+             margin-bottom: 14px; box-shadow: 0 4px 14px rgba(11, 46, 92, 0.4); text-align: center; }
+.live-row { display: flex; justify-content: space-between; align-items: center; }
+.live-tag { background: #d32f2f; color: white; font-size: 12px; font-weight: bold; padding: 3px 8px;
+            border-radius: 4px; letter-spacing: 1px; }
+.innings { font-size: 12px; color: #9fc3ec; }
 
-/* the open ball: a dark blue "scoreboard" */
-.ball-card { background: #0b2e5c; color: white; border-radius: 12px; padding: 16px;
-             text-align: center; margin-bottom: 14px; }
+/* the score row: badge | score | score | badge */
+.score-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 6px; }
+.badge { width: 44px; height: 44px; border-radius: 50%; background: white; color: #0b2e5c;
+         font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+         border: 3px solid #9fc3ec; flex-shrink: 0; }
+.side { flex: 1; text-align: left; opacity: 0.6; }       /* the team not batting is dimmer */
+.side-right { text-align: right; }
+.side.batting { opacity: 1; }                              /* the batting team stands out */
+.score { font-size: 24px; font-weight: bold; }
+.overs { font-size: 12px; color: #9fc3ec; }
+.match-name { margin: 0 0 10px; font-size: 12px; color: #9fc3ec; }
+
+/* the ball being predicted */
+.now { border-top: 1px solid rgba(159, 195, 236, 0.35); padding-top: 10px; }
 .ball-card .label { color: #9fc3ec; }
-.over { margin: 0; font-size: 30px; font-weight: bold; }
+.over { margin: 0; font-size: 28px; font-weight: bold; }
 .players { margin: 4px 0 0; color: #e3f0fd; }
 
 /* the 4 choice buttons in a 2 x 2 grid */
@@ -70,18 +94,28 @@ button:hover { background: #1976d2; }
 .choices button.picked, .choices button.picked:hover { background: #1565c0; color: white; border-color: #1565c0; }
 .choices button.picked small { color: #e3f0fd; }
 
-.last-card { background: #f2f6fb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
-#last-ball { margin: 0; font-size: 18px; font-weight: bold; }
-.success { color: #2e7d32; }
+/* last ball + my rank (and the control page's "last action") */
+#last-ball, #last-action { margin: 0; font-size: 18px; font-weight: bold; }
+.my-rank { margin: 8px 0 0; color: #1565c0; font-weight: bold; }
+.last-card { margin-top: 14px; }
 
-/* ===== Task 19: the leaderboard ===== */
-.board-card { background: #f2f6fb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+/* the leaderboard */
 #my-points { color: #1565c0; font-size: 16px; }
-.board-card table { width: 100%; border-collapse: collapse; }              /* rows sit right next to each other */
-.board-card th { text-align: left; font-size: 12px; color: #52606d; padding: 6px;   /* NEW: the header row */
-                 border-bottom: 2px solid #9fc3ec; text-transform: uppercase; }
-.board-card th:last-child { text-align: right; }                         /* NEW: "Points" on the right */
-#board td { padding: 8px 6px; border-bottom: 1px solid #dde6f0; }
-#board td:first-child { width: 40px; font-weight: bold; color: #1565c0; } /* the rank column */
-#board td:last-child { text-align: right; font-weight: bold; }           /* the points column */
-#board tr.me td { background: #1565c0; color: white; }                   /* MY row: blue */
+.card table { width: 100%; border-collapse: collapse; }
+.card th { text-align: left; font-size: 12px; color: #52606d; padding: 6px;
+           border-bottom: 2px solid #9fc3ec; text-transform: uppercase; }
+.card th:last-child { text-align: right; }
+#board td { padding: 10px 6px; border-bottom: 1px solid #dde6f0; }
+#board td:first-child { width: 40px; font-weight: bold; color: #1565c0; }   /* rank */
+#board td:last-child { text-align: right; font-weight: bold; }             /* points */
+#board tr.me td { background: #1565c0; color: white; }                     /* MY row: blue */
+
+/* ===== the bottom menu, fixed at the bottom of the screen like an app ===== */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: white;
+              box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); }
+.bottom-nav.hidden { display: none; }
+.bottom-nav button { flex: 1; background: white; color: #52606d; border-radius: 0; padding: 8px 0 10px;
+                     font-size: 20px; font-weight: normal; }
+.bottom-nav button span { display: block; font-size: 12px; margin-top: 2px; }
+.bottom-nav button:hover { background: #f2f6fb; }
+.bottom-nav button.active { color: #1565c0; font-weight: bold; border-top: 3px solid #1565c0; }

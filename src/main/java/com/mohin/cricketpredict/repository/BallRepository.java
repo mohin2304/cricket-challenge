@@ -5,6 +5,8 @@ import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 
+import java.util.List;
+
 // Saves and finds balls in MySQL. Spring writes the SQL for me
 public interface BallRepository extends JpaRepository< Ball, Long> {
 
@@ -24,6 +26,9 @@ public interface BallRepository extends JpaRepository< Ball, Long> {
     // same as findByMatchIdAndStatus, but LOCKS the ball it finds
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Ball findLockedByMatchIdAndStatus(Long matchId, String status);
+
+    // all the balls already shown (CLOSED), in order: used to add up the live score
+    List<Ball> findByMatchIdAndStatusOrderBySeqAsc(Long matchId, String status);
 
 
 
