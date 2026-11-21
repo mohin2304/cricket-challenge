@@ -73,3 +73,15 @@ button:hover { background: #1976d2; }
 .last-card { background: #f2f6fb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
 #last-ball { margin: 0; font-size: 18px; font-weight: bold; }
 .success { color: #2e7d32; }
+
+/* ===== Task 19: the leaderboard ===== */
+.board-card { background: #f2f6fb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+#my-points { color: #1565c0; font-size: 16px; }
+.board-card table { width: 100%; border-collapse: collapse; }              /* rows sit right next to each other */
+.board-card th { text-align: left; font-size: 12px; color: #52606d; padding: 6px;   /* NEW: the header row */
+                 border-bottom: 2px solid #9fc3ec; text-transform: uppercase; }
+.board-card th:last-child { text-align: right; }                         /* NEW: "Points" on the right */
+#board td { padding: 8px 6px; border-bottom: 1px solid #dde6f0; }
+#board td:first-child { width: 40px; font-weight: bold; color: #1565c0; } /* the rank column */
+#board td:last-child { text-align: right; font-weight: bold; }           /* the points column */
+#board tr.me td { background: #1565c0; color: white; }                   /* MY row: blue */

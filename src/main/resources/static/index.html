@@ -49,6 +49,23 @@
             <p class="label">Last ball</p>
             <p id="last-ball">No ball played yet</p>
         </div>
+
+        <!-- Task 19 (S5): the leaderboard, everyone ranked by points, my row highlighted -->
+        <div class="board-card">
+            <p class="label">Leaderboard · you have <strong id="my-points">0</strong> pts</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody id="board">
+                    <!-- the <tr><td> rows are added here by loadLeaderboard() in app.js -->
+                </tbody>
+            </table>
+        </div>
     </section>
 </main>
 

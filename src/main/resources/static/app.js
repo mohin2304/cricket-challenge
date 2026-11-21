@@ -2,6 +2,7 @@
 
 let currentBallId = null;   // the ball people are predicting now
 let myChoice = null;        // what I picked for that ball
+let myName = null;          // NEW: who is logged in, to highlight my row on the leaderboard
 
 // Task 17: log in (S1)
 async function login() {
@@ -15,10 +16,11 @@ async function login() {
     });
 
     if (response.ok) {
+        myName = username;                               // NEW: remember who I am
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("match-screen").classList.remove("hidden");
         document.getElementById("who").textContent = username;
-        document.body.classList.remove("login-mode");   // swap the photo for the green outfield
+        document.body.classList.remove("login-mode");   // swap my photo for the stadium
         startMatch();
     } else {
         const message = document.getElementById("login-message");
@@ -27,10 +29,16 @@ async function login() {
     }
 }
 
-// Task 18: ask the server for the current ball now, and then every 2 seconds (PDD 4.3)
+// Task 18 + 19: ask the server now, and then every 2 seconds (PDD 4.3)
 function startMatch() {
+    refresh();
+    setInterval(refresh, 2000);
+}
+
+// NEW: one refresh = the current ball AND the leaderboard
+function refresh() {
     loadCurrentBall();
-    setInterval(loadCurrentBall, 2000);
+    loadLeaderboard();
 }
 
 // Task 18: show the open ball and the last result
@@ -61,6 +69,31 @@ async function loadCurrentBall() {
         document.getElementById("last-ball").textContent =
             "Over " + data.lastOverBall + ": " + describe(data.lastRuns, data.lastWicket);
     }
+}
+
+// NEW Task 19: show the leaderboard (S5), my row highlighted
+async function loadLeaderboard() {
+    // 1. FETCH: the server sends the ranked list, e.g. [{rank: 1, username: "tester3", points: 6}, ...]
+    const response = await fetch("/api/leaderboard");
+    const board = await response.json();
+
+    // 2. BUILD: one table row per player
+    let rows = "";
+    for (const entry of board) {
+        let rowClass = "";
+        if (entry.username === myName) {
+            rowClass = "me";                                                  // my row: highlighted by CSS
+            document.getElementById("my-points").textContent = entry.points;  // and my points at the top
+        }
+        rows = rows + "<tr class='" + rowClass + "'>"
+                    + "<td>" + entry.rank + "</td>"
+                    + "<td>" + entry.username + "</td>"
+                    + "<td>" + entry.points + "</td>"
+                    + "</tr>";
+    }
+
+    // 3. SHOW: put all the rows into the empty table
+    document.getElementById("board").innerHTML = rows;
 }
 
 // turn runs and wicket into words (same rules as PDD 4.2)

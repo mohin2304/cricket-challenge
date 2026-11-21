@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Match control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Match control, for me (the organiser) only: not linked from the testers' page -->
+<body>
+<main class="app">
+    <header>
+        <h1>🎛️ Match control</h1>
+        <p class="tagline">Only the organiser uses this page</p>
+    </header>
+
+    <section>
+        <!-- which ball is open now -->
+        <div class="ball-card">
+            <p class="label">Open now</p>
+            <p id="over" class="over">No ball open</p>
+            <p id="players" class="players"></p>
+        </div>
+
+        <!-- the big button: releases the next ball (S2) -->
+        <button onclick="nextBall()">Next ball ▶</button>
+
+        <!-- what happened after the click -->
+        <div class="last-card">
+            <p class="label">Last action</p>
+            <p id="last-action">Nothing yet</p>
+        </div>
+    </section>
+</main>
+
+<script>
+    // press "Next ball": same as POST /api/match/next-ball in Postman (S2, PDD 4.3)
+    async function nextBall() {
+        const response = await fetch("/api/match/next-ball", { method: "POST" });
+        document.getElementById("last-action").textContent = await response.text();   // e.g. "Ball 1.2 is open"
+        loadCurrentBall();
+    }
+
+    // show which ball is open now
+    async function loadCurrentBall() {
+        const response = await fetch("/api/match/current");
+        const data = await response.json();
+        if (data.ballId != null) {
+            document.getElementById("over").textContent = "Over " + data.overBall;
+            document.getElementById("players").textContent = data.bowler + " to " + data.batter;
+        } else {
+            document.getElementById("over").textContent = "No ball open";
+            document.getElementById("players").textContent = "";
+        }
+    }
+
+    // when the page opens, and then every 2 seconds
+    loadCurrentBall();
+    setInterval(loadCurrentBall, 2000);
+</script>
+</body>
+</html>
