@@ -1,5 +1,5 @@
--- Database for the Play-Cricket Live prediction app
--- Generated with Claude (Anthropic), not adapted
+-- Database for the Cricket Challenge app
+-- Generated with Claude (Anthropic); the innings column was added later
 
 CREATE DATABASE IF NOT EXISTS cricket_predict;
 USE cricket_predict;

@@ -1,16 +1,13 @@
 /* ===== Colours: blue like a cricket app ===== */
 /* dark blue #0b2e5c, blue #1565c0, light blue #e3f0fd, live red #d32f2f */
 
-/* every page: the floodlit stadium with a blue shade */
+/* every page: a sky-blue gradient (no picture, so no copyright issue) */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     min-height: 100vh;
     color: #102a43;
-    background:
-        linear-gradient(rgba(11, 46, 92, 0.45), rgba(11, 46, 92, 0.75)),   /* blue shade */
-        url("background.avif") center / cover no-repeat,                   /* the stadium */
-        #0b2e5c;                                                             /* if the picture is missing */
+    background: radial-gradient(circle at center, #3aa5e5 0%, #2f92da 55%, #2a83cf 100%);   /* lighter blue in the middle, deeper at the edges */
     background-attachment: fixed;
 }
 

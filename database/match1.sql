@@ -1,0 +1,74 @@
+-- The stored match for Cricket Challenge: 1 match and its 64 balls
+-- Run this after schema.sql. The test accounts are made by the app when it starts.
+
+USE cricket_predict;
+
+INSERT INTO `matches` (`id`, `name`, `status`) VALUES (1,'Upton Park CC vs Dockland CC','LIVE');
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (1,1,1,'0.1','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (2,1,2,'0.2','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (3,1,3,'0.3','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (4,1,4,'0.4','Pinak Roy','Kamal Noor',1,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (5,1,5,'0.5','Pinak Roy','Kamal Noor',1,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (6,1,6,'0.6','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (7,1,7,'0.7','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (8,1,8,'0.8','Pinak Roy','Kamal Noor',0,0,'CLOSED',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (9,1,9,'1.1','Jamil Jack','Mitchel Stracy',0,0,'OPEN',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (10,1,10,'1.2','Jamil Jack','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (11,1,11,'1.3','Jamil Jack','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (12,1,12,'1.4','Jamil Jack','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (13,1,13,'1.5','Jamil Jack','Mitchel Stracy',0,1,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (14,1,14,'1.6','Leo Marsh','Mitchel Stracy',4,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (15,1,15,'2.1','Pinak Roy','Kamal Noor',2,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (16,1,16,'2.2','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (17,1,17,'2.3','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (18,1,18,'2.4','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (19,1,19,'2.5','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (20,1,20,'2.6','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (21,1,21,'2.7','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (22,1,22,'3.1','Pinak Roy','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (23,1,23,'3.2','Pinak Roy','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (24,1,24,'3.3','Pinak Roy','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (25,1,25,'3.4','Pinak Roy','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (26,1,26,'3.5','Pinak Roy','Mitchel Stracy',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (27,1,27,'3.6','Pinak Roy','Mitchel Stracy',0,1,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (28,1,28,'4.1','Leo Marsh','Kamal Noor',4,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (29,1,29,'4.2','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (30,1,30,'4.3','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (31,1,31,'4.4','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (32,1,32,'4.5','Leo Marsh','Kamal Noor',0,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (33,1,33,'4.6','Leo Marsh','Kamal Noor',4,0,'PENDING',1);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (34,1,34,'0.1','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (35,1,35,'0.2','Arif Khan','Ben Hale',1,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (36,1,36,'0.3','Faisal Mir','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (37,1,37,'0.4','Faisal Mir','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (38,1,38,'0.5','Faisal Mir','Ben Hale',0,1,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (39,1,39,'0.6','Rony Das','Ben Hale',1,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (40,1,40,'1.1','Rony Das','Josh Lind',1,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (41,1,41,'1.2','Rony Das','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (42,1,42,'1.3','Rony Das','Josh Lind',4,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (43,1,43,'1.4','Rony Das','Josh Lind',1,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (44,1,44,'1.5','Arif Khan','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (45,1,45,'1.6','Arif Khan','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (46,1,46,'1.7','Arif Khan','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (47,1,47,'2.1','Rony Das','Ben Hale',6,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (48,1,48,'2.2','Rony Das','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (49,1,49,'2.3','Rony Das','Ben Hale',2,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (50,1,50,'2.4','Rony Das','Ben Hale',4,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (51,1,51,'2.5','Rony Das','Ben Hale',1,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (52,1,52,'2.6','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (53,1,53,'3.1','Rony Das','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (54,1,54,'3.2','Rony Das','Josh Lind',4,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (55,1,55,'3.3','Rony Das','Josh Lind',4,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (56,1,56,'3.4','Rony Das','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (57,1,57,'3.5','Rony Das','Josh Lind',4,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (58,1,58,'3.6','Rony Das','Josh Lind',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (59,1,59,'4.1','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (60,1,60,'4.2','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (61,1,61,'4.3','Arif Khan','Ben Hale',2,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (62,1,62,'4.4','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (63,1,63,'4.5','Arif Khan','Ben Hale',0,0,'PENDING',2);
+INSERT INTO `balls` (`id`, `match_id`, `seq`, `over_ball`, `batter`, `bowler`, `runs`, `is_wicket`, `status`, `innings`) VALUES (64,1,64,'4.6','Arif Khan','Ben Hale',4,0,'PENDING',2);
+
+-- start from the beginning: no ball shown yet, match not started
+UPDATE matches SET status = 'PENDING';
+UPDATE balls SET status = 'PENDING';

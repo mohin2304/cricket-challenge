@@ -25,19 +25,22 @@
         <!-- the big button: releases the next ball (S2) -->
         <button onclick="nextBall()">Next ball ▶</button>
 
-        <!-- what happened after the click -->
+        <!-- after the click: the result of the ball that just closed + which ball is open now
+             (the closed ball is safe to show; the open ball's result is never sent) -->
         <div class="last-card">
-            <p class="label">Last action</p>
-            <p id="last-action">Nothing yet</p>
+            <p class="label">Last ball</p>
+            <p id="last-ball">No ball played yet</p>
         </div>
     </section>
 </main>
 
 <script>
     // press "Next ball": same as POST /api/match/next-ball in Postman (S2, PDD 4.3)
+    let lastAction = "";   // what the server said after the click, e.g. "Ball 1.2 is open"
+
     async function nextBall() {
         const response = await fetch("/api/match/next-ball", { method: "POST" });
-        document.getElementById("last-action").textContent = await response.text();   // e.g. "Ball 1.2 is open"
+        lastAction = await response.text();
         loadCurrentBall();
     }
 
@@ -52,6 +55,31 @@
             document.getElementById("over").textContent = "No ball open";
             document.getElementById("players").textContent = "";
         }
+
+        // the last ball's result + which ball is open now, in one box (added after supervisor feedback)
+        if (data.lastOverBall != null) {
+            let text = "Over " + data.lastOverBall + ": " + describe(data.lastRuns, data.lastWicket);
+            if (lastAction !== "") {
+                text = text + " · " + lastAction;
+            }
+            document.getElementById("last-ball").textContent = text;
+        } else if (lastAction !== "") {
+            document.getElementById("last-ball").textContent = lastAction;
+        }
+    }
+
+    // turn runs and wicket into words (same as app.js)
+    function describe(runs, wicket) {
+        if (wicket) {
+            return "WICKET!";
+        }
+        if (runs === 0) {
+            return "Dot ball";
+        }
+        if (runs >= 4) {
+            return runs + " - BOUNDARY!";
+        }
+        return runs + (runs === 1 ? " run" : " runs");
     }
 
     // when the page opens, and then every 2 seconds
